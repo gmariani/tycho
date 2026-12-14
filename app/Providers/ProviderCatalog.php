@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Providers;
+namespace Tycho\Providers;
 
-use Whois\Support\DataFile;
+use Tycho\Support\DataFile;
 
 /**
  * Turns hostnames and network-operator names into friendly provider names.

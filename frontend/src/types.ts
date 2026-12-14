@@ -5,7 +5,7 @@ export interface BootConfig {
     domain: string | null;
     token: string | null;
     error: string | null;
-    /** URL path of the app, e.g. "/projects/dns/" */
+    /** URL path of the app, e.g. "/tycho/" */
     base: string;
     api: string;
     mapsKey: string;

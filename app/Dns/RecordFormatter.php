@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Dns;
+namespace Tycho\Dns;
 
 use NetDNS2\RR;
 

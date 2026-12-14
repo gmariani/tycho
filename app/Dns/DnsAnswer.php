@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Dns;
+namespace Tycho\Dns;
 
 /**
  * One raw DNS response (or the reason there wasn't one).

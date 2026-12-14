@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
+use Tycho\Lookup\Context;
 
 /**
  * Response headers from the website: server software and security headers.

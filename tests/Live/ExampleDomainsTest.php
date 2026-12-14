@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Live;
+namespace Tycho\Tests\Live;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Whois\Config;
-use Whois\Lookup\Context;
-use Whois\Lookup\SectionRunner;
-use Whois\Support\Cache;
+use Tycho\Config;
+use Tycho\Lookup\Context;
+use Tycho\Lookup\SectionRunner;
+use Tycho\Support\Cache;
 
 /**
  * The example domains from the original index.php, looked up for real.
@@ -31,7 +31,7 @@ final class ExampleDomainsTest extends TestCase
     {
         self::$config = require __DIR__ . '/../../app/bootstrap.php';
         // A throwaway cache so results are fresh, but shared within the run.
-        self::$cache = new Cache(sys_get_temp_dir() . '/whois-live-' . getmypid());
+        self::$cache = new Cache(sys_get_temp_dir() . '/tycho-live-' . getmypid());
     }
 
     /** @return array<string,mixed> */

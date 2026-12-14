@@ -2,11 +2,11 @@ import type { BootConfig, SectionData, SectionName } from './types';
 
 declare global {
     interface Window {
-        __DOMAIN_INSPECTOR__: BootConfig;
+        __TYCHO__: BootConfig;
     }
 }
 
-export const boot: BootConfig = window.__DOMAIN_INSPECTOR__ ?? {
+export const boot: BootConfig = window.__TYCHO__ ?? {
     query: '',
     domain: null,
     token: null,
@@ -35,7 +35,7 @@ export async function fetchSection<K extends SectionName>(
             headers: {
                 Accept: 'application/json',
                 // Both headers are required by the API (see app/Http/ApiGuard.php).
-                'X-Requested-With': 'DomainInspector',
+                'X-Requested-With': 'Tycho',
                 'X-Lookup-Token': boot.token,
             },
         });

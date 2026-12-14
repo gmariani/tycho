@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Support;
+namespace Tycho\Support;
 
 use InvalidArgumentException;
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Rdap;
+namespace Tycho\Rdap;
 
-use Whois\Support\Cache;
-use Whois\Support\HttpClient;
-use Whois\Support\Ip;
+use Tycho\Support\Cache;
+use Tycho\Support\HttpClient;
+use Tycho\Support\Ip;
 
 /**
  * IANA's RDAP bootstrap registry (RFC 9224): which server is authoritative

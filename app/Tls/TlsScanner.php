@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tls;
+namespace Tycho\Tls;
 
-use Whois\Support\Ip;
+use Tycho\Support\Ip;
 
 /**
  * Finds out which protocol versions, cipher suites and key-exchange groups a

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
-use Whois\Support\DomainName;
+use Tycho\Support\DomainName;
 
 final class DomainNameTest extends TestCase
 {

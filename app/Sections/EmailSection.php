@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
-use Whois\Providers\ProviderCatalog;
-use Whois\Support\DataFile;
-use Whois\Support\Ip;
+use Tycho\Lookup\Context;
+use Tycho\Providers\ProviderCatalog;
+use Tycho\Support\DataFile;
+use Tycho\Support\Ip;
 
 /**
  * SPF, DKIM and DMARC records, plus who handles the domain's mail.

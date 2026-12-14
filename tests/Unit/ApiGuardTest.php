@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
-use Whois\Config;
-use Whois\Http\ApiGuard;
+use Tycho\Config;
+use Tycho\Http\ApiGuard;
 
 /**
  * The API's abuse protection. Each test runs in its own process because it
@@ -20,15 +20,15 @@ final class ApiGuardTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->storage = sys_get_temp_dir() . '/whois-guard-' . bin2hex(random_bytes(4));
+        $this->storage = sys_get_temp_dir() . '/tycho-guard-' . bin2hex(random_bytes(4));
         ini_set('session.save_path', sys_get_temp_dir());
         session_id('guardtest' . bin2hex(random_bytes(8)));
 
-        $_SERVER['SCRIPT_NAME'] = '/projects/dns/api.php';
+        $_SERVER['SCRIPT_NAME'] = '/tycho/api.php';
         $_SERVER['HTTP_HOST'] = 'mariani.life';
         $_SERVER['REMOTE_ADDR'] = '198.51.100.7';
         $_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
-        $_SERVER['HTTP_X_REQUESTED_WITH'] = 'DomainInspector';
+        $_SERVER['HTTP_X_REQUESTED_WITH'] = 'Tycho';
         unset($_SERVER['HTTP_ORIGIN'], $_SERVER['HTTP_X_LOOKUP_TOKEN']);
     }
 

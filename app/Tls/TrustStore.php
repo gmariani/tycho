@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tls;
+namespace Tycho\Tls;
 
 /**
  * The machine's CA bundle, used to find a chain's root: servers usually don't

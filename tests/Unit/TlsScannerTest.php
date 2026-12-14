@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Whois\Tls\TlsScanner;
+use Tycho\Tls\TlsScanner;
 
 final class TlsScannerTest extends TestCase
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Whois;
+namespace Tycho\Whois;
 
 /**
  * Best-effort parsing of free-form WHOIS text into the same shape that

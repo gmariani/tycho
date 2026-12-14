@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
-use Whois\Providers\ProviderCatalog;
-use Whois\Rdap\RdapParser;
-use Whois\Whois\WhoisParser;
+use Tycho\Lookup\Context;
+use Tycho\Providers\ProviderCatalog;
+use Tycho\Rdap\RdapParser;
+use Tycho\Whois\WhoisParser;
 
 /**
  * Who the domain is registered with, when it expires, and who owns it.

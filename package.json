@@ -1,5 +1,5 @@
 {
-  "name": "domain-inspector",
+  "name": "tycho",
   "private": true,
   "type": "module",
   "scripts": {

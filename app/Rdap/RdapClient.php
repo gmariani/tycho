@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Rdap;
+namespace Tycho\Rdap;
 
-use Whois\Support\Cache;
-use Whois\Support\DomainName;
-use Whois\Support\HttpClient;
+use Tycho\Support\Cache;
+use Tycho\Support\DomainName;
+use Tycho\Support\HttpClient;
 
 /**
  * Queries the registry (and, for thin registries like .com, the registrar)

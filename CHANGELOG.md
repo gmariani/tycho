@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Changed
+- Renamed from Domain Inspector to .tycho, alongside .chimera and .janus. PHP namespace `Whois\` is now `Tycho\`.
+- `APP_URL` is optional: when unset, the site's URL is worked out from the request, so the folder can move (e.g. to `/tycho/`) without config changes. See "Moving the site" in the README.
+
 ## [20261208]
 ### Added
 - Security tab: new "SSL/TLS Encryption" section that rates every algorithm in the site's TLS setup and lists weak or broken ones, with the P-256 situation in mind (Chrome, Firefox and Edge distrust CA keys on ECDSA P-256 from 15 March 2027). It covers:

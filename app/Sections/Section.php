@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
+use Tycho\Lookup\Context;
 
 /**
  * One independently-loadable part of the results page.

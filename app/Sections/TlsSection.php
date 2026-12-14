@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
-use Whois\Support\Ip;
-use Whois\Tls\TlsScanner;
-use Whois\Tls\TrustStore;
+use Tycho\Lookup\Context;
+use Tycho\Support\Ip;
+use Tycho\Tls\TlsScanner;
+use Tycho\Tls\TrustStore;
 
 /**
  * The certificate presented on port 443, the algorithms behind it and its

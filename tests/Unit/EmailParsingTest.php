@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Whois\Sections\EmailSection;
+use Tycho\Sections\EmailSection;
 
 final class EmailParsingTest extends TestCase
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
-use Whois\Providers\ProviderCatalog;
-use Whois\Rdap\RdapParser;
+use Tycho\Lookup\Context;
+use Tycho\Providers\ProviderCatalog;
+use Tycho\Rdap\RdapParser;
 
 /**
  * The web server: its IP, reverse DNS, the network block it belongs to

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
+use Tycho\Lookup\Context;
 
 /**
  * Where the web, mail and name servers are, for the map and for the

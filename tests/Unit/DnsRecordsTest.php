@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use NetDNS2\RR;
 use PHPUnit\Framework\TestCase;
-use Whois\Dns\RecordFormatter;
-use Whois\Sections\DnsSection;
+use Tycho\Dns\RecordFormatter;
+use Tycho\Sections\DnsSection;
 
 final class DnsRecordsTest extends TestCase
 {

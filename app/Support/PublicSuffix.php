@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Support;
+namespace Tycho\Support;
 
 /**
  * Finds the registrable domain ("blog.example.co.uk" => "example.co.uk") using

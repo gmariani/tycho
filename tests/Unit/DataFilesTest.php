@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Whois\Support\DataFile;
+use Tycho\Support\DataFile;
 
 /**
  * Sanity checks for the hand-edited lists in app/data/. Run after editing them.

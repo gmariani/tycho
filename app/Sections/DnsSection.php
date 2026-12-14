@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
-use Whois\Providers\ProviderCatalog;
-use Whois\Support\DomainName;
+use Tycho\Lookup\Context;
+use Tycho\Providers\ProviderCatalog;
+use Tycho\Support\DomainName;
 
 /**
  * Records at the domain itself, asked of the zone's own name servers in one
@@ -87,7 +87,7 @@ final class DnsSection implements Section
             $chased = $results["{$domain}|A"]['records'] ?? [];
             $primaryIp = $chased[0]['ip'] ?? null;
         }
-        if ($primaryIp !== null && ($arpa = \Whois\Support\Ip::arpa($primaryIp)) !== null) {
+        if ($primaryIp !== null && ($arpa = \Tycho\Support\Ip::arpa($primaryIp)) !== null) {
             $records['ptr'] = $dns->lookup([[$arpa, 'PTR']])[0]['records'];
         }
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Geo;
+namespace Tycho\Geo;
 
 use MaxMind\Db\Reader;
-use Whois\Support\Cache;
-use Whois\Support\Ip;
+use Tycho\Support\Cache;
+use Tycho\Support\Ip;
 
 /**
  * IP => approximate location + network operator. Sources, in order:

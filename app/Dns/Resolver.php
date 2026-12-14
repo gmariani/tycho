@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Dns;
+namespace Tycho\Dns;
 
-use Whois\Support\DomainName;
+use Tycho\Support\DomainName;
 
 /**
  * High-level DNS: finds a zone's authoritative servers and asks them directly
@@ -281,7 +281,7 @@ final class Resolver
         $ips = array_values(array_unique($ips));
         $questions = [];
         foreach ($ips as $ip) {
-            $arpa = \Whois\Support\Ip::arpa($ip);
+            $arpa = \Tycho\Support\Ip::arpa($ip);
             if ($arpa !== null) {
                 $questions[$arpa] = [$arpa, 'PTR'];
             }
@@ -292,7 +292,7 @@ final class Resolver
         }
         $out = [];
         foreach ($ips as $ip) {
-            $out[$ip] = $byArpa[\Whois\Support\Ip::arpa($ip)] ?? null;
+            $out[$ip] = $byArpa[\Tycho\Support\Ip::arpa($ip)] ?? null;
         }
         return $out;
     }

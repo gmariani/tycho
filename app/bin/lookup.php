@@ -17,10 +17,10 @@ if (PHP_SAPI !== 'cli') {
 
 $config = require __DIR__ . '/../bootstrap.php';
 
-use Whois\Lookup\Context;
-use Whois\Lookup\SectionRunner;
-use Whois\Support\Cache;
-use Whois\Support\DomainName;
+use Tycho\Lookup\Context;
+use Tycho\Lookup\SectionRunner;
+use Tycho\Support\Cache;
+use Tycho\Support\DomainName;
 
 $args = array_slice($argv, 1);
 $fresh = in_array('--fresh', $args, true);
@@ -35,7 +35,7 @@ if (!$args) {
 $domain = DomainName::normalize(array_shift($args));
 $sections = $args ?: array_keys(SectionRunner::SECTIONS);
 
-$cacheDir = $fresh ? sys_get_temp_dir() . '/whois-cli-' . getmypid() : $config->storageDir . '/cache';
+$cacheDir = $fresh ? sys_get_temp_dir() . '/tycho-cli-' . getmypid() : $config->storageDir . '/cache';
 $runner = new SectionRunner();
 $context = new Context($domain, $config, new Cache($cacheDir), $runner);
 

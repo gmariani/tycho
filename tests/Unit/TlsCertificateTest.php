@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Whois\Sections\TlsSection;
+use Tycho\Sections\TlsSection;
 
 final class TlsCertificateTest extends TestCase
 {

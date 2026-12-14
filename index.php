@@ -18,10 +18,10 @@ if (PHP_SAPI === 'cli-server') {
 
 $config = require __DIR__ . '/app/bootstrap.php';
 
-use Whois\Http\ApiGuard;
-use Whois\Http\LookupUrl;
-use Whois\Http\Vite;
-use Whois\Support\DomainName;
+use Tycho\Http\ApiGuard;
+use Tycho\Http\LookupUrl;
+use Tycho\Http\Vite;
+use Tycho\Support\DomainName;
 
 $base = LookupUrl::base();
 $request = LookupUrl::requested($base);
@@ -43,7 +43,7 @@ if ($query !== '') {
     }
 
     // Send old ?q= links and non-canonical paths (https://…, missing slash, upper case)
-    // to the clean URL, e.g. /projects/dns/google.com/
+    // to the clean URL, e.g. /tycho/google.com/
     $canonical = $domain === null ? null : LookupUrl::to($base, $domain);
     if ($canonical !== null && ($request['legacy'] || strtok((string) $_SERVER['REQUEST_URI'], '?') !== $canonical)) {
         header('Location: ' . $canonical, true, 301);
@@ -78,7 +78,7 @@ $usesDbIp = is_file($config->geoCityDb) && str_contains(basename($config->geoCit
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $domain ? $e($domain) . ' — ' : '' ?>Domain Inspector</title>
+    <title><?= $domain ? $e($domain) . ' — ' : '' ?>.tycho</title>
     <meta name="description" content="Look up a domain's registration (RDAP/WHOIS), DNS records, email authentication, TLS certificate and hosting.">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0XDKVS3VTR"></script>
@@ -92,7 +92,7 @@ $usesDbIp = is_file($config->geoCityDb) && str_contains(basename($config->geoCit
         gtag('config', 'G-0XDKVS3VTR');
     </script>
     <script>
-        window.__DOMAIN_INSPECTOR__ = <?= json_encode($boot, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?>;
+        window.__TYCHO__ = <?= json_encode($boot, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?>;
     </script>
     <?= (new Vite($config, $base))->tags() ?>
 

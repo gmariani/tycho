@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Support;
+namespace Tycho\Support;
 
 /**
  * Loads the editable lists in app/data/ (subdomains to probe, DKIM selectors,

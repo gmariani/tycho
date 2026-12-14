@@ -1,8 +1,8 @@
-# Domain Inspector
+# .tycho
 
 Look up a domain's registration, DNS records, email authentication (SPF/DKIM/DMARC), TLS certificate, HTTP security headers and hosting, going to the source for each.
 
-Type the domain after the site's address: `/projects/dns/google.com/`. Full URLs work too (`/projects/dns/https://example.com/page`) and redirect to the clean form, as do old `?q=` links.
+Type the domain after the site's address: `/tycho/google.com/`. Full URLs work too (`/tycho/https://example.com/page`) and redirect to the clean form, as do old `?q=` links.
 
 Sources:
 
@@ -17,7 +17,7 @@ Sources:
 
 ```
 index.php  api.php   web entry points (page shell, JSON API)
-app/                 everything server-side: PHP classes (namespace Whois\), bootstrap.php,
+app/                 everything server-side: PHP classes (namespace Tycho\), bootstrap.php,
                      vendor/ (Composer) and bin/ (CLI tools). Not web-accessible.
   data/              editable lists: subdomains to probe, DKIM selectors, provider names
   Sections/          one class per independently-loaded part of the page
@@ -52,23 +52,35 @@ dist/
   build/     app/     storage/   (storage/ holds only its .htaccess)
 ```
 
-Upload the **contents** of `dist/` to the site folder (e.g. `public_html/projects/dns/`) by FTP. It never contains `.env` or any `storage/` data, so uploading over the live site doesn't clobber anything. Old files from previous versions that no longer exist can be left or deleted; they're never loaded.
+Upload the **contents** of `dist/` to the site folder (e.g. `public_html/tycho/`) by FTP. It never contains `.env` or any `storage/` data, so uploading over the live site doesn't clobber anything. Old files from previous versions that no longer exist can be left or deleted; they're never loaded.
 
 ### First deploy only
 
-1. On the server, create `.env` next to `index.php` from `.env-sample` and fill in at least `GOOGLE_MAPS`, `IP_INFO` and `APP_URL`. Behind Cloudflare, also set `CLIENT_IP_HEADER=CF-Connecting-IP`.
+1. On the server, create `.env` next to `index.php` from `.env-sample` and fill in at least `GOOGLE_MAPS` and `IP_INFO`. Behind Cloudflare, also set `CLIENT_IP_HEADER=CF-Connecting-IP`.
 2. Make sure `storage/` is writable by PHP (normal on cPanel; otherwise `chmod 775 storage`).
 3. Delete the old `style.css` and `fonts/` if they're still there.
 4. Add a monthly cron job (cPanel → Cron Jobs) to download/refresh the GeoIP databases. They're ~130 MB, so the server fetches them itself instead of you uploading them:
    ```
-   0 4 3 * * /usr/local/bin/php /home/<user>/public_html/projects/dns/app/bin/update-geoip.php > /dev/null
+   0 4 3 * * /usr/local/bin/php /home/<user>/public_html/tycho/app/bin/update-geoip.php > /dev/null
    ```
    To get them immediately, temporarily set the schedule to a few minutes from now (or run the command over SSH). The PHP path varies by host and must be 8.1+.
 
 ### Check it works
 
-- `https://<site>/projects/dns/google.com/` loads and the tabs fill in. A 404 means `mod_rewrite`/`AllowOverride` isn't enabled.
-- `https://<site>/projects/dns/.env`, `.../app/bootstrap.php` and `.../storage/` return 403. If they don't, the `.htaccess` rules aren't being applied: fix that before going live.
+- `https://<site>/tycho/google.com/` loads and the tabs fill in. A 404 means `mod_rewrite`/`AllowOverride` isn't enabled.
+- `https://<site>/tycho/.env`, `.../app/bootstrap.php` and `.../storage/` return 403. If they don't, the `.htaccess` rules aren't being applied: fix that before going live.
+
+### Moving the site
+
+Nothing in the code names the folder: routes, asset URLs and the session cookie all follow wherever `index.php` sits, and so does the User-Agent URL unless `APP_URL` is set in `.env`. To move from `/projects/dns/` to `/tycho/`:
+
+1. Upload `dist/` to `public_html/tycho/` and copy over `.env` (update or remove its `APP_URL`).
+2. Copy `storage/geoip/` across, or run `update-geoip.php` once; the rest of `storage/` is cache and rebuilds itself.
+3. Change the cron job's path to `public_html/tycho/app/bin/update-geoip.php`.
+4. Empty the old folder and leave one `.htaccess` in it so existing links keep working:
+   ```
+   RedirectMatch 301 ^/projects/dns/(.*)$ /tycho/$1
+   ```
 
 If a change alters a section's data shape, bump `CACHE_VERSION` in `app/Lookup/SectionRunner.php` so old cached results aren't served.
 

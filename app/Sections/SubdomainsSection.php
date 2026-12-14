@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Whois\Sections;
+namespace Tycho\Sections;
 
-use Whois\Lookup\Context;
-use Whois\Support\DataFile;
+use Tycho\Lookup\Context;
+use Tycho\Support\DataFile;
 
 /**
  * DNS has no "list everything" query (ANY/AXFR are refused), so guess:

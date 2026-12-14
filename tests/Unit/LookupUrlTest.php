@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Whois\Http\LookupUrl;
+use Tycho\Http\LookupUrl;
 
 final class LookupUrlTest extends TestCase
 {
@@ -18,7 +18,7 @@ final class LookupUrlTest extends TestCase
         $this->server = $_SERVER;
         $this->get = $_GET;
         $_GET = [];
-        $_SERVER['SCRIPT_NAME'] = '/projects/dns/index.php';
+        $_SERVER['SCRIPT_NAME'] = '/tycho/index.php';
     }
 
     protected function tearDown(): void
@@ -29,7 +29,7 @@ final class LookupUrlTest extends TestCase
 
     public function testBase(): void
     {
-        self::assertSame('/projects/dns/', LookupUrl::base());
+        self::assertSame('/tycho/', LookupUrl::base());
         $_SERVER['SCRIPT_NAME'] = '/index.php';
         self::assertSame('/', LookupUrl::base());
     }
@@ -37,25 +37,25 @@ final class LookupUrlTest extends TestCase
     /** @return iterable<string,array{string,string,bool}> [REQUEST_URI, query, ignored] */
     public static function paths(): iterable
     {
-        yield 'home' => ['/projects/dns/', '', false];
-        yield 'home without slash' => ['/projects/dns', '', false];
-        yield 'index.php' => ['/projects/dns/index.php', '', false];
-        yield 'domain' => ['/projects/dns/google.com/', 'google.com', false];
-        yield 'domain, no trailing slash' => ['/projects/dns/google.com', 'google.com', false];
-        yield 'full URL' => ['/projects/dns/https://example.com/some/page', 'https://example.com/some/page', false];
-        yield 'URL with slashes merged by the server' => ['/projects/dns/https:/example.com/', 'https://example.com', false];
-        yield 'percent-encoded' => ['/projects/dns/m%C3%BCnchen.de/', 'münchen.de', false];
-        yield 'query string is not part of the domain' => ['/projects/dns/google.com/?utm=x', 'google.com', false];
-        yield 'favicon' => ['/projects/dns/favicon.ico', 'favicon.ico', true];
+        yield 'home' => ['/tycho/', '', false];
+        yield 'home without slash' => ['/tycho', '', false];
+        yield 'index.php' => ['/tycho/index.php', '', false];
+        yield 'domain' => ['/tycho/google.com/', 'google.com', false];
+        yield 'domain, no trailing slash' => ['/tycho/google.com', 'google.com', false];
+        yield 'full URL' => ['/tycho/https://example.com/some/page', 'https://example.com/some/page', false];
+        yield 'URL with slashes merged by the server' => ['/tycho/https:/example.com/', 'https://example.com', false];
+        yield 'percent-encoded' => ['/tycho/m%C3%BCnchen.de/', 'münchen.de', false];
+        yield 'query string is not part of the domain' => ['/tycho/google.com/?utm=x', 'google.com', false];
+        yield 'favicon' => ['/tycho/favicon.ico', 'favicon.ico', true];
         yield 'favicon at the site root' => ['/favicon.ico', 'favicon.ico', true];
-        yield 'robots' => ['/projects/dns/robots.txt', 'robots.txt', true];
+        yield 'robots' => ['/tycho/robots.txt', 'robots.txt', true];
     }
 
     #[DataProvider('paths')]
     public function testRequested(string $uri, string $query, bool $ignored): void
     {
         $_SERVER['REQUEST_URI'] = $uri;
-        $request = LookupUrl::requested('/projects/dns/');
+        $request = LookupUrl::requested('/tycho/');
         self::assertSame($query, $request['query']);
         self::assertSame($ignored, $request['ignored']);
         self::assertFalse($request['legacy']);
@@ -63,13 +63,13 @@ final class LookupUrlTest extends TestCase
 
     public function testLegacyQueryString(): void
     {
-        $_SERVER['REQUEST_URI'] = '/projects/dns/?q=github.com';
+        $_SERVER['REQUEST_URI'] = '/tycho/?q=github.com';
         $_GET['q'] = ' github.com ';
-        self::assertSame(['query' => 'github.com', 'legacy' => true, 'ignored' => false], LookupUrl::requested('/projects/dns/'));
+        self::assertSame(['query' => 'github.com', 'legacy' => true, 'ignored' => false], LookupUrl::requested('/tycho/'));
     }
 
     public function testTo(): void
     {
-        self::assertSame('/projects/dns/google.com/', LookupUrl::to('/projects/dns/', 'google.com'));
+        self::assertSame('/tycho/google.com/', LookupUrl::to('/tycho/', 'google.com'));
     }
 }

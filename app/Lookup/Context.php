@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Whois\Lookup;
+namespace Tycho\Lookup;
 
-use Whois\Config;
-use Whois\Dns\Resolver;
-use Whois\Geo\GeoLocator;
-use Whois\Rdap\RdapBootstrap;
-use Whois\Rdap\RdapClient;
-use Whois\Support\Cache;
-use Whois\Support\DomainName;
-use Whois\Support\HttpClient;
-use Whois\Support\PublicSuffix;
-use Whois\Whois\WhoisClient;
+use Tycho\Config;
+use Tycho\Dns\Resolver;
+use Tycho\Geo\GeoLocator;
+use Tycho\Rdap\RdapBootstrap;
+use Tycho\Rdap\RdapClient;
+use Tycho\Support\Cache;
+use Tycho\Support\DomainName;
+use Tycho\Support\HttpClient;
+use Tycho\Support\PublicSuffix;
+use Tycho\Whois\WhoisClient;
 
 /**
  * Everything a section needs to look one domain up. Services are created

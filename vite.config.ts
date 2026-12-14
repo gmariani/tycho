@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 // with APP_ENV=development and VITE_DEV_SERVER=http://localhost:5173 in .env.
 export default defineConfig({
     plugins: [react()],
-    // Relative asset URLs so the site works from a sub-directory (e.g. /projects/dns/).
+    // Relative asset URLs so the site works from a sub-directory (e.g. /tycho/).
     base: './',
     build: {
         outDir: 'build',

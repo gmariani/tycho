@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Http;
+namespace Tycho\Http;
 
 /**
  * Pretty lookup URLs: <base>/google.com/ instead of <base>/?q=google.com.
@@ -16,7 +16,7 @@ final class LookupUrl
     /** Requests browsers make on their own that must not count as lookups. */
     private const NOT_LOOKUPS = '#^(favicon\.ico|robots\.txt|apple-touch-icon.*\.png|sitemap\.xml|\.well-known/.*)$#i';
 
-    /** URL path of the app's directory, e.g. "/projects/dns/". */
+    /** URL path of the app's directory, e.g. "/tycho/". */
     public static function base(): string
     {
         $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));

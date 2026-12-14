@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Whois\Whois;
+namespace Tycho\Whois;
 
-use Whois\Support\Cache;
-use Whois\Support\DomainName;
+use Tycho\Support\Cache;
+use Tycho\Support\DomainName;
 
 /**
  * Port-43 WHOIS, used only for TLDs that have no RDAP service yet.

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Whois\Rdap\RdapParser;
-use Whois\Whois\WhoisParser;
+use Tycho\Rdap\RdapParser;
+use Tycho\Whois\WhoisParser;
 
 /**
  * Parsers run against real responses saved in tests/fixtures/. If a registry

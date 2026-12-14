@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Whois\Support\Cache;
-use Whois\Support\HttpClient;
-use Whois\Support\PublicSuffix;
+use Tycho\Support\Cache;
+use Tycho\Support\HttpClient;
+use Tycho\Support\PublicSuffix;
 
 final class PublicSuffixTest extends TestCase
 {
@@ -32,7 +32,7 @@ final class PublicSuffixTest extends TestCase
 
     public static function setUpBeforeClass(): void
     {
-        self::$cacheDir = sys_get_temp_dir() . '/whois-psl-test-' . getmypid();
+        self::$cacheDir = sys_get_temp_dir() . '/tycho-psl-test-' . getmypid();
         (new Cache(self::$cacheDir))->set('psl:v1', PublicSuffix::parse(self::LIST), 3600);
     }
 

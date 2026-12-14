@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Whois\Support\Ip;
+use Tycho\Support\Ip;
 
 final class IpTest extends TestCase
 {

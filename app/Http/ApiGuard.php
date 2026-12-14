@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Http;
+namespace Tycho\Http;
 
-use Whois\Config;
+use Tycho\Config;
 
 /**
  * Keeps the JSON API for this site's own pages only.
@@ -115,7 +115,7 @@ final class ApiGuard
             return false;
         }
         // Require the custom header that only our own script sets.
-        return ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'DomainInspector';
+        return ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'Tycho';
     }
 
     private function startSession(bool $readOnly): void

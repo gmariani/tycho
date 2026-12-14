@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Whois\Providers\ProviderCatalog;
+use Tycho\Providers\ProviderCatalog;
 
 final class ProviderCatalogTest extends TestCase
 {

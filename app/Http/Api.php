@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Whois\Http;
+namespace Tycho\Http;
 
 use InvalidArgumentException;
-use Whois\Config;
-use Whois\Lookup\Context;
-use Whois\Lookup\SectionRunner;
-use Whois\Support\Cache;
-use Whois\Support\DomainName;
+use Tycho\Config;
+use Tycho\Lookup\Context;
+use Tycho\Lookup\SectionRunner;
+use Tycho\Support\Cache;
+use Tycho\Support\DomainName;
 
 /**
  * GET api.php?section=<name>&q=<domain>  =>  {"ok":true,"data":{…},"meta":{…}}

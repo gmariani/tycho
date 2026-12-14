@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois;
+namespace Tycho;
 
 /**
  * Application settings, read once from the environment (.env).
@@ -36,7 +36,7 @@ final class Config
 
         $storage = $env('STORAGE_DIR', $rootDir . '/storage');
         $debug = $env('APP_ENV', 'production') === 'development';
-        $appUrl = $env('APP_URL', 'https://mariani.life/projects/dns/');
+        $appUrl = $env('APP_URL') !== '' ? $env('APP_URL') : self::requestUrl();
 
         return new self(
             rootDir: $rootDir,
@@ -44,7 +44,7 @@ final class Config
             debug: $debug,
             viteDevServer: $debug && $env('VITE_DEV_SERVER') !== '' ? rtrim($env('VITE_DEV_SERVER'), '/') : null,
             googleMapsKey: $env('GOOGLE_MAPS'),
-            userAgent: "DomainInspector/2.0 (+{$appUrl})",
+            userAgent: 'Tycho/2.0' . ($appUrl !== null ? " (+{$appUrl})" : ''),
             geoCityDb: $env('GEOIP_CITY_DB', $storage . '/geoip/dbip-city-lite.mmdb'),
             geoAsnDb: $env('GEOIP_ASN_DB', $storage . '/geoip/dbip-asn-lite.mmdb'),
             geoFallbackIpApi: $env('GEO_FALLBACK', 'ip-api') === 'ip-api',
@@ -56,5 +56,21 @@ final class Config
             tokenTtl: (int) $env('TOKEN_TTL', '1800'),
             clientIpHeader: $env('CLIENT_IP_HEADER') !== '' ? $env('CLIENT_IP_HEADER') : null,
         );
+    }
+
+    /**
+     * The site's own URL, worked out from the request when APP_URL isn't set, so the
+     * folder can be moved (e.g. /projects/dns/ to /tycho/) without editing anything.
+     * Null on the command line, or when the Host header isn't a plain host name.
+     */
+    private static function requestUrl(): ?string
+    {
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        if (PHP_SAPI === 'cli' || filter_var(preg_replace('/:\d+$/', '', $host), FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) === false) {
+            return null;
+        }
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+        return ($https ? 'https' : 'http') . '://' . strtolower($host) . Http\LookupUrl::base();
     }
 }

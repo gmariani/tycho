@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Whois\Rdap;
+namespace Tycho\Rdap;
 
 /**
  * Flattens RDAP JSON (RFC 9083) into the shapes the front-end renders.

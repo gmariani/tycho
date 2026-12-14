@@ -15,7 +15,7 @@ let loader: Promise<void> | null = null;
 function loadMaps(key: string): Promise<void> {
     if (window.google?.maps?.Map) return Promise.resolve();
     loader ??= new Promise<void>((resolve, reject) => {
-        const callback = '__domainInspectorMapsReady';
+        const callback = '__tychoMapsReady';
         (window as unknown as Record<string, () => void>)[callback] = () => resolve();
         const script = document.createElement('script');
         script.src = `https://maps.googleapis.com/maps/api/js?${new URLSearchParams({ key, callback, loading: 'async' })}`;

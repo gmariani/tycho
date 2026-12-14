@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Http;
+namespace Tycho\Http;
 
-use Whois\Config;
+use Tycho\Config;
 
 /**
  * Emits the <script>/<link> tags for the React bundle: the Vite dev server
@@ -16,7 +16,7 @@ final class Vite
     private const BUILD_DIR = 'build';
 
     /**
-     * @param string $base URL path of the app directory, e.g. "/projects/dns/"
+     * @param string $base URL path of the app directory, e.g. "/tycho/"
      */
     public function __construct(private readonly Config $config, private readonly string $base = '/')
     {

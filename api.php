@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 $config = require __DIR__ . '/app/bootstrap.php';
 
-(new Whois\Http\Api($config))->handle();
+(new Tycho\Http\Api($config))->handle();

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Whois\Lookup;
+namespace Tycho\Lookup;
 
-use Whois\Sections;
+use Tycho\Sections;
 
 /**
  * Maps section names to their builders and caches each result briefly, so a

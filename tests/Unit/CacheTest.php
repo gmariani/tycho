@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Whois\Tests\Unit;
+namespace Tycho\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Whois\Support\Cache;
+use Tycho\Support\Cache;
 
 final class CacheTest extends TestCase
 {
     private function cache(): Cache
     {
-        return new Cache(sys_get_temp_dir() . '/whois-cache-test-' . bin2hex(random_bytes(4)));
+        return new Cache(sys_get_temp_dir() . '/tycho-cache-test-' . bin2hex(random_bytes(4)));
     }
 
     public function testRememberComputesOnceThenHits(): void
