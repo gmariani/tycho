@@ -1,14 +1,17 @@
 import { useMemo } from 'react';
 import { GoogleMap, type MapMarker } from '../components/GoogleMap';
-import { Await } from '../components/ui';
+import { Await, SectionTitle } from '../components/ui';
 import type { LocationsSection } from '../types';
 import type { Sections } from '../useSections';
 
 export function MapTab({ sections, onRetry }: { sections: Sections; onRetry: () => void }) {
     return (
-        <Await state={sections.locations} label="Locating servers" onRetry={onRetry}>
-            {(locations) => <AllServers locations={locations} />}
-        </Await>
+        <>
+            <SectionTitle>Server Locations</SectionTitle>
+            <Await state={sections.locations} label="Locating servers" onRetry={onRetry}>
+                {(locations) => <AllServers locations={locations} />}
+            </Await>
+        </>
     );
 }
 

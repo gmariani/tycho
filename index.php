@@ -80,6 +80,12 @@ $usesDbIp = is_file($config->geoCityDb) && str_contains(basename($config->geoCit
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $domain ? $e($domain) . ' — ' : '' ?>.tycho</title>
     <meta name="description" content="Look up a domain's registration (RDAP/WHOIS), DNS records, email authentication, TLS certificate and hosting.">
+    <meta name="author" content="Gabriel Mariani - mariani.life">
+    <link rel="icon" type="image/svg+xml" href="<?= $e($base) ?>images/tycho.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= $e($base) ?>images/tycho_16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= $e($base) ?>images/tycho_32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="<?= $e($base) ?>images/tycho_48.png">
+    <link rel="apple-touch-icon" href="<?= $e($base) ?>images/tycho_128.png">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0XDKVS3VTR"></script>
     <script>
@@ -98,30 +104,39 @@ $usesDbIp = is_file($config->geoCityDb) && str_contains(basename($config->geoCit
 
 </head>
 
-<body class="<?= $query === '' ? 'no-query' : '' ?>">
+<body class="page">
     <div id="root"></div>
 
     <?php if ($domain) { ?>
-        <footer class="bd-footer py-2 py-md-3 mt-5 bg-body-tertiary">
-            <div class="container py-2 py-md-3 px-4 px-md-3 text-body-secondary text-center">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4393629565174725" crossorigin="anonymous"></script>
-                <!-- DNS Lookup Footer -->
-                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4393629565174725" data-ad-slot="4188568892" data-ad-format="auto" data-full-width-responsive="true"></ins>
-                <script>
-                    (adsbygoogle = window.adsbygoogle || []).push({});
-                </script>
-                <small class="mb-3 d-block mt-3">The records displayed may not be completely accurate due to the nature of how they were acquired. DNS does not allow access to all DNS records of a particular domain. Instead they must be requested by name. This website attempts many known combinations but ultimately will never be 100% accurate.</small>
-                <small class="d-block">
-                    Registration data from the registry's and registrar's own <abbr title="Registration Data Access Protocol">RDAP</abbr> servers (located via <a href="https://www.iana.org/domains/root/db" target="_blank" rel="noopener">IANA</a>), with WHOIS as a fallback.
-                    IP network data from the Regional Internet Registries. DNS answers come from each zone's authoritative name servers.
-                </small>
-                <small class="d-block">
-                    <?php if ($config->ipinfoToken) { ?>IP data powered by <a href="https://ipinfo.io" target="_blank" rel="noopener">IPinfo</a><?= $usesDbIp ? ' and ' : '' ?><?php } ?>
-                    <?php if ($usesDbIp) { ?><a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a><?php } ?>
-                </small>
-            </div>
-        </footer>
+        <div class="frame footer-ad">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4393629565174725" crossorigin="anonymous"></script>
+            <!-- DNS Lookup Footer -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4393629565174725" data-ad-slot="4188568892" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
     <?php } ?>
+
+    <!-- The frame's last rows, as on the other utilities: where the data comes from, then who made it. -->
+    <div class="frame footer-notes">
+        <p>
+            Registration data from the registry's and registrar's own <abbr title="Registration Data Access Protocol">RDAP</abbr> servers (located via <a href="https://www.iana.org/domains/root/db" target="_blank" rel="noopener">IANA</a>), with WHOIS as a fallback.
+            IP network data from the Regional Internet Registries. DNS answers come from each zone's authoritative name servers.
+        </p>
+        <p>
+            DNS doesn't list a domain's records: each has to be asked for by name. This site tries many known names, but can't promise to find them all.
+        </p>
+    </div>
+    <footer class="frame frame-footer">
+        <span>© <?= date('Y') ?> Gabriel Mariani</span>
+        <?php if ($config->ipinfoToken || $usesDbIp) { ?>
+            <span>
+                <?php if ($config->ipinfoToken) { ?>IP data powered by <a href="https://ipinfo.io" target="_blank" rel="noopener">IPinfo</a><?= $usesDbIp ? ' and ' : '' ?><?php } ?>
+                <?php if ($usesDbIp) { ?><a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a><?php } ?>
+            </span>
+        <?php } ?>
+    </footer>
 </body>
 
 </html>

@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { Alert, Button, Spinner } from 'react-bootstrap';
-import { Await, CopyButton, Muted, SectionTitle, Tip } from '../components/ui';
+import { Await, CopyButton, Muted, Note, SectionTitle, Tip } from '../components/ui';
 import { algorithmName, digestName, dnskeyFlags, svcSummary, tlsaMatching, tlsaSelector, tlsaUsage } from '../lib/dnssec';
 import { locationLabel, secondsToTime } from '../lib/format';
 import { mergeRecords, TYPE_LABELS, type DisplayRecord } from '../lib/records';
@@ -37,76 +37,78 @@ function DnsTables({ dns, sections, onRetry }: { dns: DnsSection; sections: Sect
     };
 
     return (
-        <div className="row">
-            <div className="col">
-                {dns.records.ptr.length > 0 && (
-                    <>
-                        <SectionTitle>
-                            Reverse <abbr title="Domain Name System">DNS</abbr> Record
-                        </SectionTitle>
-                        <div className="bd-group row">
-                            <RecordTable records={dns.records.ptr.map((r) => ({ ...r, display: 'PTR' as const }))} hostInfo={hostInfo} ipInfo={ipInfo} />
-                        </div>
-                    </>
-                )}
+        <>
+            {dns.records.ptr.length > 0 && (
+                <>
+                    <SectionTitle>
+                        Reverse <abbr title="Domain Name System">DNS</abbr> Record
+                    </SectionTitle>
+                    <div className="bd-group row">
+                        <RecordTable records={dns.records.ptr.map((r) => ({ ...r, display: 'PTR' as const }))} hostInfo={hostInfo} ipInfo={ipInfo} />
+                    </div>
+                </>
+            )}
 
-                <SectionTitle className="mt-4">
-                    <abbr title="Domain Name System">DNS</abbr> Records
-                </SectionTitle>
-                {dns.lame && (
-                    <Alert variant="warning" className="mt-2 mb-0">
-                        The {dns.zone?.split('.').slice(1).join('.') || 'parent'} zone delegates this domain to{' '}
-                        {dns.nameservers.map((n) => n.host).join(', ')}, but those servers don't answer as the authority for it (no SOA
-                        record). This is a <em>lame delegation</em>: the zone was most likely removed from or never set up on that DNS host.
-                        Any records below are whatever the servers still return, and resolvers may treat the domain as broken.
-                    </Alert>
-                )}
-                <p className="text-body-secondary small mt-2 mb-0">
+            <SectionTitle
+                aside={
+                    <Button
+                        size="sm"
+                        variant="outline-light"
+                        onClick={() => download(`${dns.zone}.db`, buildZoneFile(dns.zone ?? '', records))}
+                        disabled={sections.subdomains.status === 'loading'}
+                        title={sections.subdomains.status === 'loading' ? 'Waiting for subdomain checks to finish' : undefined}
+                    >
+                        <i className="bi bi-download me-2" />
+                        Zone file
+                    </Button>
+                }
+            >
+                <abbr title="Domain Name System">DNS</abbr> Records
+            </SectionTitle>
+            {dns.lame && (
+                <Alert variant="warning" className="mb-0">
+                    The {dns.zone?.split('.').slice(1).join('.') || 'parent'} zone delegates this domain to{' '}
+                    {dns.nameservers.map((n) => n.host).join(', ')}, but those servers don't answer as the authority for it (no SOA
+                    record). This is a <em>lame delegation</em>: the zone was most likely removed from or never set up on that DNS host.
+                    Any records below are whatever the servers still return, and resolvers may treat the domain as broken.
+                </Alert>
+            )}
+            <div className="bd-group row">
+                <Note>
                     Answers straight from the zone's name servers ({dns.nameservers.map((n) => n.host).slice(0, 4).join(', ')}
                     {dns.nameservers.length > 4 && `, +${dns.nameservers.length - 4} more`}).
-                </p>
-                <div className="bd-group row">
-                    <RecordTable records={records} hostInfo={hostInfo} ipInfo={ipInfo} />
-                    <SubdomainStatus state={sections.subdomains} onRetry={() => onRetry('subdomains')} />
-                </div>
-                <Button
-                    className="download-dns"
-                    onClick={() => download(`${dns.zone}.db`, buildZoneFile(dns.zone ?? '', records))}
-                    disabled={sections.subdomains.status === 'loading'}
-                    title={sections.subdomains.status === 'loading' ? 'Waiting for subdomain checks to finish' : undefined}
-                >
-                    <i className="bi bi-download" />
-                    &nbsp;Download Zone File
-                </Button>
+                </Note>
+                <RecordTable records={records} hostInfo={hostInfo} ipInfo={ipInfo} />
+                <SubdomainStatus state={sections.subdomains} onRetry={() => onRetry('subdomains')} />
             </div>
-        </div>
+        </>
     );
 }
 
 function SubdomainStatus({ state, onRetry }: { state: Sections['subdomains']; onRetry: () => void }) {
     if (state.status === 'loading') {
         return (
-            <p className="text-body-secondary small mb-0">
+            <Note>
                 <Spinner animation="border" size="sm" /> Checking common subdomains and service records…
-            </p>
+            </Note>
         );
     }
     if (state.status === 'error') {
         return (
-            <p className="text-body-secondary small mb-0">
+            <Note>
                 Subdomain checks failed: {state.error}{' '}
                 <Button size="sm" variant="link" onClick={onRetry}>
                     Retry
                 </Button>
-            </p>
+            </Note>
         );
     }
     const data: SubdomainsSection = state.data;
     return (
-        <p className="text-body-secondary small mb-0">
+        <Note>
             Checked {data.checked} common names under {data.domains.join(' and ')}.
             {data.wildcard && ' A wildcard record exists, so matching answers were filtered out.'}
-        </p>
+        </Note>
     );
 }
 

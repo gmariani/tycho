@@ -11,9 +11,10 @@ export function GeneralTab({ sections }: { sections: Sections }) {
 
     return (
         <>
-            <div className="row g-4">
-                <div className="col-lg-8">
-                    <SectionTitle>General</SectionTitle>
+            {/* The overview beside the server's map, as one section. */}
+            <div className="cell-row frame-section">
+                <div className="cell cell--overview">
+                    <SectionTitle>Overview</SectionTitle>
                     <div className="bd-group row">
                         <Dl
                             labelCols={4}
@@ -45,82 +46,87 @@ export function GeneralTab({ sections }: { sections: Sections }) {
                         }
                     </Await>
                 </div>
-                <div className="col-lg-4">
+                <div className="cell cell--map">
                     <Await state={network} label="Locating server">
                         {(n) => <ServerMap network={n} />}
                     </Await>
                 </div>
             </div>
 
-            <div className="row g-4 mt-1">
-                <Card
-                    title="Domain Name Registrar"
-                    help="The domain name registrar is the company that the domain name was purchased through. This is who you would go to make changes to the domain name itself, such as transferring it to someone else, changing the name servers, or updating contact information."
-                >
-                    <Await inline state={registration}>
-                        {(r) => {
-                            const registrar = r.record?.registrar;
-                            if (!r.registered) return 'Not registered';
-                            if (!registrar) return 'Unknown';
-                            return <ExternalLink href={registrar.url}>{registrar.label ?? registrar.name}</ExternalLink>;
-                        }}
-                    </Await>
-                </Card>
-                <Card
-                    title={
-                        <>
-                            <abbr title="Domain Name System">DNS</abbr> Host
-                        </>
-                    }
-                    help="The DNS host (or name server provider) is the company that hosts the DNS records for the domain name. This is who you would go to make changes to DNS records. The name servers are set at the registrar, and can be a different company from the registrar."
-                >
-                    <Await inline state={dns}>{(d) => {
-                            if (!d.delegated) return 'Not delegated';
-                            const hosts = d.dnsHosts.join(', ') || 'Unknown';
-                            return d.lame ? (
-                                <>
-                                    {hosts} <Muted>(not answering for the zone)</Muted>
-                                </>
-                            ) : (
-                                hosts
-                            );
-                        }}</Await>
-                </Card>
-                <Card
-                    title="Website Host"
-                    help="Also known as a hosting provider, this is where the website is located. If there is no website, this will be blank."
-                >
-                    <Await inline state={network}>{(n) => (n.ip ? n.webHost ?? 'Unknown/Self' : <Muted>No website</Muted>)}</Await>
-                </Card>
-                <Card
-                    title="Email Host"
-                    help="Also known as an email provider, this is where the email is located. If the domain doesn't receive email, this will be blank."
-                >
-                    <Await inline state={email}>
-                        {(e) =>
-                            e.emailHost ? (
-                                <>
-                                    {e.emailHost.providers.join(', ')}
-                                    {e.emailHost.via && <> (via {e.emailHost.via})</>}
-                                </>
-                            ) : (
-                                <Muted>No MX records</Muted>
-                            )
+            <SectionTitle>Providers</SectionTitle>
+            <div className="bd-group">
+                <div className="tile-grid">
+                    <Card
+                        title="Domain Name Registrar"
+                        help="The domain name registrar is the company that the domain name was purchased through. This is who you would go to make changes to the domain name itself, such as transferring it to someone else, changing the name servers, or updating contact information."
+                    >
+                        <Await inline state={registration}>
+                            {(r) => {
+                                const registrar = r.record?.registrar;
+                                if (!r.registered) return 'Not registered';
+                                if (!registrar) return 'Unknown';
+                                return <ExternalLink href={registrar.url}>{registrar.label ?? registrar.name}</ExternalLink>;
+                            }}
+                        </Await>
+                    </Card>
+                    <Card
+                        title={
+                            <>
+                                <abbr title="Domain Name System">DNS</abbr> Host
+                            </>
                         }
-                    </Await>
-                </Card>
+                        help="The DNS host (or name server provider) is the company that hosts the DNS records for the domain name. This is who you would go to make changes to DNS records. The name servers are set at the registrar, and can be a different company from the registrar."
+                    >
+                        <Await inline state={dns}>{(d) => {
+                                if (!d.delegated) return 'Not delegated';
+                                const hosts = d.dnsHosts.join(', ') || 'Unknown';
+                                return d.lame ? (
+                                    <>
+                                        {hosts} <Muted>(not answering for the zone)</Muted>
+                                    </>
+                                ) : (
+                                    hosts
+                                );
+                            }}</Await>
+                    </Card>
+                    <Card
+                        title="Website Host"
+                        help="Also known as a hosting provider, this is where the website is located. If there is no website, this will be blank."
+                    >
+                        <Await inline state={network}>{(n) => (n.ip ? n.webHost ?? 'Unknown/Self' : <Muted>No website</Muted>)}</Await>
+                    </Card>
+                    <Card
+                        title="Email Host"
+                        help="Also known as an email provider, this is where the email is located. If the domain doesn't receive email, this will be blank."
+                    >
+                        <Await inline state={email}>
+                            {(e) =>
+                                e.emailHost ? (
+                                    <>
+                                        {e.emailHost.providers.join(', ')}
+                                        {e.emailHost.via && <> (via {e.emailHost.via})</>}
+                                    </>
+                                ) : (
+                                    <Muted>No MX records</Muted>
+                                )
+                            }
+                        </Await>
+                    </Card>
+                </div>
             </div>
         </>
     );
 }
 
+/** One of the companies behind the domain, as a tile: its role in the head, the name below. */
 function Card({ title, help, children }: { title: ReactNode; help: string; children: ReactNode }) {
     return (
-        <div className="col-md-6">
-            <h3>
-                {title} <HelpButton>{help}</HelpButton>
-            </h3>
-            <div className="alert alert-light mb-0">{children}</div>
+        <div className="tile">
+            <div className="tile-head">
+                <h4>{title}</h4>
+                <HelpButton>{help}</HelpButton>
+            </div>
+            <div className="tile-value">{children}</div>
         </div>
     );
 }

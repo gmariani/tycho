@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Badge } from 'react-bootstrap';
 import { TlsaList } from '../components/Dane';
-import { Await, CodeBlock, Dl, Expandable, Group, Muted, SectionTitle, Tip } from '../components/ui';
+import { Await, CodeBlock, Dl, Expandable, Group, Muted, Note, SectionTitle, Tip } from '../components/ui';
 import { algorithmName, digestName, dnskeyFlags, svcSummary } from '../lib/dnssec';
 import { base64ToHex, colonHex, formatDate, formatDateTime, signatureLabel, timeUntil } from '../lib/format';
 import {
@@ -37,12 +37,12 @@ export function SecurityTab({ sections, onRetry }: { sections: Sections; onRetry
                 )}
             </Await>
 
-            <SectionTitle className="mt-5">HTTP Security Headers</SectionTitle>
+            <SectionTitle>HTTP Security Headers</SectionTitle>
             <Await state={sections.http} label="Fetching the website" onRetry={() => onRetry('http')}>
                 {(http) => <HttpHeaders http={http} />}
             </Await>
 
-            <SectionTitle className="mt-5">HTTPS DNS Record</SectionTitle>
+            <SectionTitle>HTTPS DNS Record</SectionTitle>
             <Await state={sections.dns} label="Checking HTTPS records" onRetry={() => onRetry('dns')}>
                 {(dns) => (
                     <HttpsRecords
@@ -54,12 +54,12 @@ export function SecurityTab({ sections, onRetry }: { sections: Sections; onRetry
                 )}
             </Await>
 
-            <SectionTitle className="mt-5">SSL/TLS Encryption</SectionTitle>
+            <SectionTitle>SSL/TLS Encryption</SectionTitle>
             <Await state={sections.tls} label="Testing protocols, ciphers and key exchange" onRetry={() => onRetry('tls')}>
                 {(tls) => <Encryption tls={tls} />}
             </Await>
 
-            <SectionTitle className="mt-5">SSL/TLS Certificate</SectionTitle>
+            <SectionTitle>SSL/TLS Certificate</SectionTitle>
             <Await state={sections.tls} label="Connecting on port 443" onRetry={() => onRetry('tls')}>
                 {(tls) => <Certificate tls={tls} />}
             </Await>
@@ -241,26 +241,24 @@ function HttpHeaders({ http }: { http: HttpSection }) {
     }
     const security = http.security ?? [];
     return (
-        <>
-            <Group>
-                <Dl
-                    rows={[
-                        ['Final URL', `${http.url} (HTTP ${http.status})`],
-                        ...(http.redirects?.length
-                            ? [['Redirects', http.redirects.map((r, i) => <div key={i}>{`${r.status} ← ${r.url}`}</div>)] as Row]
-                            : []),
-                        ...security.map((h): Row => [HEADER_LABELS[h.name] ?? h.name, <span className="text-break">{h.value}</span>]),
-                        ...(security.length === 0 ? [['', 'No security related headers found'] as Row] : []),
-                    ]}
-                />
-            </Group>
+        <Group>
+            <Dl
+                rows={[
+                    ['Final URL', `${http.url} (HTTP ${http.status})`],
+                    ...(http.redirects?.length
+                        ? [['Redirects', http.redirects.map((r, i) => <div key={i}>{`${r.status} ← ${r.url}`}</div>)] as Row]
+                        : []),
+                    ...security.map((h): Row => [HEADER_LABELS[h.name] ?? h.name, <span className="text-break">{h.value}</span>]),
+                    ...(security.length === 0 ? [['', 'No security related headers found'] as Row] : []),
+                ]}
+            />
             {http.headers && http.headers.length > 0 && (
-                <details className="mt-2">
+                <details className="col-12 mt-3">
                     <summary className="text-body-secondary">All response headers</summary>
                     <CodeBlock>{http.headers.map((h) => `${h.name}: ${h.value}`).join('\n')}</CodeBlock>
                 </details>
             )}
-        </>
+        </Group>
     );
 }
 
@@ -388,10 +386,7 @@ function Encryption({ tls }: { tls: TlsSection }) {
                     <Dl
                         rows={[
                             [
-                                <>
-                                    TLS 1.3
-                                    <PreferenceNote preference={scan.groupsServerPreference} />
-                                </>,
+                                'TLS 1.3',
                                 scan.groups?.length ? (
                                     scan.groups.map((g) => (
                                         <div key={g}>
@@ -421,6 +416,7 @@ function Encryption({ tls }: { tls: TlsSection }) {
                                 : []),
                         ]}
                     />
+                    <OrderNote preferences={[['', scan.groupsServerPreference]]} what="groups" />
                 </Group>
             )}
 
@@ -450,22 +446,35 @@ function Encryption({ tls }: { tls: TlsSection }) {
                         ]),
                     ]}
                 />
-                <p className="small text-body-secondary">
+                <Note>
                     Chrome, Firefox and Edge stop trusting certificate authorities with P-256 keys on{' '}
                     {P256_CA_DISTRUST.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.
-                </p>
+                </Note>
             </Group>
         </>
     );
 }
 
-/** Whose order decides: SSL Labs' "server has no preference". */
-function PreferenceNote({ preference }: { preference: boolean | null | undefined }) {
-    if (preference === undefined) return null;
+/**
+ * Whose order decides (SSL Labs' "server has no preference"). The scanner offers
+ * what it found in reverse: a server that still picks its first choice ranks
+ * them itself, so the list is its ranking; one that takes the client's first
+ * choice lets each browser decide, and the order shown is only the probe's.
+ */
+function OrderNote({ preferences, what }: { preferences: [string, boolean | null | undefined][]; what: string }) {
+    const known = preferences.filter(([, p]) => p === true || p === false);
+    if (known.length === 0) return null;
     return (
-        <div className="small fw-normal">
-            <Muted>{preference === true ? "server's order" : preference === false ? "client's order" : 'order: mixed'}</Muted>
-        </div>
+        <Note>
+            {known.map(([protocol, p]) => (
+                <span key={protocol} className="d-block">
+                    {protocol && `${protocol}: `}
+                    {p
+                        ? `The server ranks its ${what} and uses its first choice the client supports, so they're listed best first.`
+                        : `The server takes the client's first choice, so each browser decides; the order shown here doesn't matter.`}
+                </span>
+            ))}
+        </Note>
     );
 }
 
@@ -486,10 +495,7 @@ function CipherSuites({ scan }: { scan: TlsScan }) {
     const rows: Row[] = (scan.suites ?? [])
         .filter((p) => p.ciphers.length > 0)
         .map((p): Row => [
-            <>
-                {p.protocol}
-                <PreferenceNote preference={p.serverPreference} />
-            </>,
+            p.protocol,
             p.ciphers.map((c) => {
                 const rating = cipherRating(c.name);
                 return (
@@ -512,14 +518,23 @@ function CipherSuites({ scan }: { scan: TlsScan }) {
         ]);
     }
     if (rows.length === 0) rows.push(['', <Muted>No cipher suites found</Muted>]);
-    if (notes.length) rows.push(['', notes.map((n) => <div key={n}><Muted>{n}</Muted></div>)]);
-    if (scan.incomplete?.some((l) => l.startsWith('suites') || l === 'weak')) {
-        rows.push(['', <Muted>The server answered slowly, so this list may be incomplete.</Muted>]);
-    }
+    const slow = scan.incomplete?.some((l) => l.startsWith('suites') || l === 'weak');
+    const suites = (scan.suites ?? []).filter((p) => p.ciphers.length > 0);
 
     return (
         <Group title="Cipher Suites">
             <Dl rows={rows} />
+            {(notes.length > 0 || slow) && (
+                <Note>
+                    {notes.map((n) => (
+                        <span key={n} className="d-block">
+                            {n}
+                        </span>
+                    ))}
+                    {slow && <span className="d-block">The server answered slowly, so this list may be incomplete.</span>}
+                </Note>
+            )}
+            <OrderNote preferences={suites.map((p) => [suites.length > 1 ? p.protocol : '', p.serverPreference])} what="cipher suites" />
         </Group>
     );
 }
@@ -555,13 +570,15 @@ function ProtocolDetails({ scan }: { scan: TlsScan }) {
             ['OCSP Stapling', f.ocspStapling ? 'Yes' : 'No'],
             ['Session Tickets', f.sessionTickets ? 'Yes' : 'No'],
         );
-        rows.push(['', <Muted>Read from the TLS 1.2 handshake; TLS 1.3 encrypts these answers.</Muted>]);
-    } else {
-        rows.push(['', <Muted>Renegotiation, ALPN, OCSP stapling and session tickets can't be read: the server only speaks TLS 1.3, which encrypts them.</Muted>]);
     }
     return (
         <Group title="Protocol Details">
             <Dl rows={rows} />
+            <Note>
+                {f
+                    ? 'Read from the TLS 1.2 handshake; TLS 1.3 encrypts these answers.'
+                    : "Renegotiation, ALPN, OCSP stapling and session tickets can't be read: the server only speaks TLS 1.3, which encrypts them."}
+            </Note>
         </Group>
     );
 }

@@ -96,10 +96,10 @@ export function CopyButton({ text }: { text: string }) {
     );
 }
 
-/** Label/value rows in the original page's two-column layout. */
+/** Label/value rows: small-capital labels on the left, like a drawing's annotations. */
 export function Dl({ rows, labelCols = 3 }: { rows: [ReactNode, ReactNode][]; labelCols?: number }) {
     return (
-        <dl className="row">
+        <dl className="row facts mb-0">
             {rows.map(([label, value], i) => (
                 <DlRow key={i} label={label} labelCols={labelCols}>
                     {value}
@@ -118,17 +118,39 @@ function DlRow({ label, children, labelCols }: { label: ReactNode; children: Rea
     );
 }
 
+/** A block under a section's bar, ruled off below; its title in the bars' small capitals. */
 export function Group({ title, children }: { title?: ReactNode; children: ReactNode }) {
     return (
         <div className="bd-group row">
-            {title && <h3 className="bg-group-section-title col-sm-3">{title}</h3>}
+            {title && <h3 className="group-heading col-12 mb-3">{title}</h3>}
             {children}
         </div>
     );
 }
 
-export function SectionTitle({ children, className = '' }: { children: ReactNode; className?: string }) {
-    return <h2 className={`display-5 bd-group-title ${className}`}>{children}</h2>;
+/**
+ * A section's header bar, as on a drawing: its number and name on the left,
+ * a note or controls on the right, between thin rules.
+ */
+export function SectionBar({ index, title, children }: { index?: string; title: ReactNode; children?: ReactNode }) {
+    return (
+        <div className="section-bar">
+            <span className="section-title">
+                {index && <span className="section-index">{index} /</span>} {title}
+            </span>
+            {children && <div className="section-aside">{children}</div>}
+        </div>
+    );
+}
+
+/** A section's bar inside a tab, numbered on its own (styles.css counts them), over the `bd-group` that follows it. */
+export function SectionTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+    return (
+        <h2 className="section-bar section-bar--counted">
+            <span className="section-title">{children}</span>
+            {aside && <span className="section-aside">{aside}</span>}
+        </h2>
+    );
 }
 
 export function CodeBlock({ children, copy }: { children: string; copy?: boolean }) {
@@ -172,6 +194,14 @@ export function Expandable({ children }: { children: string }) {
             </code>
         </button>
     );
+}
+
+/**
+ * A section's explanation: what was checked, or what a list means. The same
+ * small grey text whether it opens a group or closes it; styles.css spaces it.
+ */
+export function Note({ children }: { children: ReactNode }) {
+    return <p className="section-note col-12">{children}</p>;
 }
 
 export function Muted({ children }: { children: ReactNode }) {

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Alert, Badge } from 'react-bootstrap';
 import { DaneTable } from '../components/Dane';
-import { Await, CodeBlock, CopyButton, Dl, Group, Muted, SectionTitle } from '../components/ui';
+import { Await, CodeBlock, CopyButton, Dl, Group, Muted, Note, SectionTitle } from '../components/ui';
 import { locationLabel } from '../lib/format';
 import type { EmailSection, SpfServer, SpfTerm } from '../types';
 import type { Sections } from '../useSections';
@@ -19,36 +19,32 @@ export function EmailTab({ sections, onRetry }: { sections: Sections; onRetry: (
                     </SectionTitle>
                     <div className="bd-group row">{email.spf ? <SpfDetails spf={email.spf} /> : <p>None</p>}</div>
 
-                    <SectionTitle className="mt-5">
+                    <SectionTitle>
                         <abbr title="DomainKeys Identified Mail">DKIM</abbr> Records
                     </SectionTitle>
                     <div className="bd-group row">
-                        <p>
-                            <em>
-                                Checks common selectors:{' '}
-                                {Object.entries(groupSelectors(email.dkimSelectors))
-                                    .map(([provider, selectors]) => `${selectors.join(', ')} (${provider})`)
-                                    .join('; ')}
-                            </em>
-                        </p>
+                        <Note>
+                            Checks common selectors:{' '}
+                            {Object.entries(groupSelectors(email.dkimSelectors))
+                                .map(([provider, selectors]) => `${selectors.join(', ')} (${provider})`)
+                                .join('; ')}
+                        </Note>
                         {email.dkim.length ? email.dkim.map((key) => <DkimKey key={key.host} dkim={key} />) : <Dl rows={[['', 'None found']]} />}
                     </div>
 
-                    <SectionTitle className="mt-5">
+                    <SectionTitle>
                         <abbr title="Domain-based Message Authentication, Reporting & Conformance">DMARC</abbr> Record
                     </SectionTitle>
                     <div className="bd-group row">{email.dmarc ? <Dmarc dmarc={email.dmarc} /> : <Dl rows={[['', 'None']]} />}</div>
 
-                    <SectionTitle className="mt-5">
+                    <SectionTitle>
                         <abbr title="DNS-based Authentication of Named Entities">DANE</abbr> for Mail Servers
                     </SectionTitle>
                     <div className="bd-group row">
-                        <p>
-                            <em>
-                                TLSA records at <code>_25._tcp.&lt;mail server&gt;</code> tell sending servers which certificate to expect, so mail
-                                can't be intercepted with a fake one. They only count if the mail server's zone is DNSSEC-signed.
-                            </em>
-                        </p>
+                        <Note>
+                            TLSA records at <code>_25._tcp.&lt;mail server&gt;</code> tell sending servers which certificate to expect, so mail
+                            can't be intercepted with a fake one. They only count if the mail server's zone is DNSSEC-signed.
+                        </Note>
                         {email.dane.length ? <DaneTable entries={email.dane} /> : <Dl rows={[['', 'No mail servers (no MX records)']]} />}
                     </div>
                 </>

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 - Renamed from Domain Inspector to .tycho, alongside .chimera and .janus. PHP namespace `Whois\` is now `Tycho\`.
+- Restyled in the Blueprint look shared with .chimera and .janus: a ruled frame with numbered sections, a bar with the search in it, a plain home page with the search, and maps drawn to match.
+- New logo in orange: the mark in the top bar and favicons (`images/`, now shipped by `npm run package`).
 - `APP_URL` is optional: when unset, the site's URL is worked out from the request, so the folder can move (e.g. to `/tycho/`) without config changes. See "Moving the site" in the README.
 
 ## [20261208]
