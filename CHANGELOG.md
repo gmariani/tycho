@@ -4,10 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [20261216]
 ### Changed
 - Renamed from Domain Inspector to .tycho, alongside .chimera and .janus. PHP namespace `Whois\` is now `Tycho\`.
 - Restyled in the Blueprint look shared with .chimera and .janus: a ruled frame with numbered sections, a bar with the search in it, a plain home page with the search, and maps drawn to match.
+- The ad row has room below it, and shows a dashed outline where the ad goes when it's blocked or AdSense has nothing to show.
 - New logo in orange: the mark in the top bar and favicons (`images/`, now shipped by `npm run package`).
 - `APP_URL` is optional: when unset, the site's URL is worked out from the request, so the folder can move (e.g. to `/tycho/`) without config changes. See "Moving the site" in the README.
 
