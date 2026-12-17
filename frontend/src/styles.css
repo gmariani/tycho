@@ -985,7 +985,12 @@ body::before {
         max(0px, round(down, 50% - 650.5px, 1px)) -1px;
 }
 
-/* The mark as a watermark, pinned to the window's bottom corner behind everything, faint like the drafting grid. */
+/*
+ * The mark as a watermark behind everything, faint like the drafting grid.
+ * Where the frame has a margin, it's centered on the frame's right rule (its
+ * left edge, as above, plus 1320px, plus half the rule); where the frame fills
+ * the window, it sits in the bottom corner instead.
+ */
 body::after {
     content: "";
     position: fixed;
@@ -998,6 +1003,14 @@ body::after {
     background-color: rgba(var(--bp-line-rgb), 0.05);
     -webkit-mask: url("./images/tycho-white.svg") center / contain no-repeat;
     mask: url("./images/tycho-white.svg") center / contain no-repeat;
+}
+
+@media (min-width: 1321px) {
+    body::after {
+        right: auto;
+        left: calc(max(0px, round(down, 50% - 660.5px, 1px)) + 1320.5px);
+        transform: translateX(-50%);
+    }
 }
 
 @media (max-width: 767.98px) {
