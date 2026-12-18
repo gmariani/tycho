@@ -71,6 +71,9 @@ header('X-Frame-Options: SAMEORIGIN');
 
 $e = static fn(?string $value): string => htmlspecialchars((string) $value, ENT_QUOTES);
 $usesDbIp = is_file($config->geoCityDb) && str_contains(basename($config->geoCityDb), 'dbip');
+// The ad unit is mariani.life's own: copies of the site elsewhere (and local development) show none.
+$showAd = $domain !== null
+    && in_array(strtolower(explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0]), ['mariani.life', 'www.mariani.life'], true);
 ?>
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
@@ -107,7 +110,7 @@ $usesDbIp = is_file($config->geoCityDb) && str_contains(basename($config->geoCit
 <body class="page">
     <div id="root"></div>
 
-    <?php if ($domain) { ?>
+    <?php if ($showAd) { ?>
         <!--
             The ad's place, drawn as a dashed outline until an ad fills it (blocked or
             unfilled ads leave the outline). The outline is its own element, sharing a grid
