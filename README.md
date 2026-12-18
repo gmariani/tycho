@@ -86,10 +86,10 @@ If a change alters a section's data shape, bump `CACHE_VERSION` in `app/Lookup/S
 
 ## Development
 
-In `.env` set `APP_ENV=development` and `VITE_DEV_SERVER=http://localhost:5173`, then run both:
+In `.env` set `APP_ENV=development` and `VITE_DEV_SERVER=http://localhost:5175`, then run both:
 
 ```sh
-npm run serve   # PHP on http://localhost:8000 (multiple workers so sections load in parallel)
+npm run serve   # PHP on http://localhost:8002 (multiple workers so sections load in parallel)
 npm run dev     # Vite with hot reload
 ```
 
