@@ -74,6 +74,9 @@ $usesDbIp = is_file($config->geoCityDb) && str_contains(basename($config->geoCit
 // The ad unit is mariani.life's own: copies of the site elsewhere (and local development) show none.
 $showAd = $domain !== null
     && in_array(strtolower(explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0]), ['mariani.life', 'www.mariani.life'], true);
+// Written by `npm run build` (vite.config.ts); absent until the front-end has been built.
+$builtFile = __DIR__ . '/build/built.txt';
+$builtOn = is_file($builtFile) ? trim((string) file_get_contents($builtFile)) : null;
 ?>
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
@@ -154,14 +157,17 @@ $showAd = $domain !== null
         <p>
             DNS doesn't list a domain's records: each has to be asked for by name. This site tries many known names, but can't promise to find them all.
         </p>
+        <?php if ($config->ipinfoToken || $usesDbIp) { ?>
+            <p>
+                <?php if ($config->ipinfoToken) { ?>IP data powered by <a href="https://ipinfo.io" target="_blank" rel="noopener">IPinfo</a><?= $usesDbIp ? ' and ' : '.' ?><?php } ?>
+                <?php if ($usesDbIp) { ?><a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>.<?php } ?>
+            </p>
+        <?php } ?>
     </div>
     <footer class="frame frame-footer">
         <span>© <?= date('Y') ?> Gabriel Mariani</span>
-        <?php if ($config->ipinfoToken || $usesDbIp) { ?>
-            <span>
-                <?php if ($config->ipinfoToken) { ?>IP data powered by <a href="https://ipinfo.io" target="_blank" rel="noopener">IPinfo</a><?= $usesDbIp ? ' and ' : '' ?><?php } ?>
-                <?php if ($usesDbIp) { ?><a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a><?php } ?>
-            </span>
+        <?php if ($builtOn) { ?>
+            <span>Last built on: <?= $e($builtOn) ?></span>
         <?php } ?>
     </footer>
 </body>
