@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { Alert, Button, Spinner } from 'react-bootstrap';
+import { boot } from '../api';
 import { Await, CopyButton, Muted, Note, SectionTitle, Tip } from '../components/ui';
 import { algorithmName, digestName, dnskeyFlags, svcSummary, tlsaMatching, tlsaSelector, tlsaUsage } from '../lib/dnssec';
 import { locationLabel, secondsToTime } from '../lib/format';
@@ -17,10 +18,31 @@ export function DnsTab({ sections, onRetry }: { sections: Sections; onRetry: (na
                 dns.delegated ? (
                     <DnsTables dns={dns} sections={sections} onRetry={onRetry} />
                 ) : (
-                    <p className="lead mt-4">This domain isn't delegated in DNS, so it has no records.</p>
+                    <>
+                        <p className="lead mt-4">This domain isn't delegated in DNS, so it has no records.</p>
+                        <HistoryButton />
+                    </>
                 )
             }
         </Await>
+    );
+}
+
+/** Past A records for the exact host looked up, on SecurityTrails. It has nothing for reverse DNS names. */
+function HistoryButton() {
+    if (!boot.domain || boot.domain.endsWith('.arpa')) return null;
+    return (
+        <Button
+            size="sm"
+            variant="outline-light"
+            href={`https://securitytrails.com/domain/${encodeURIComponent(boot.domain)}/history/a`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Past A records for ${boot.domain} on SecurityTrails`}
+        >
+            <i className="bi bi-clock-history me-2" />
+            DNS history
+        </Button>
     );
 }
 
@@ -51,16 +73,19 @@ function DnsTables({ dns, sections, onRetry }: { dns: DnsSection; sections: Sect
 
             <SectionTitle
                 aside={
-                    <Button
-                        size="sm"
-                        variant="outline-light"
-                        onClick={() => download(`${dns.zone}.db`, buildZoneFile(dns.zone ?? '', records))}
-                        disabled={sections.subdomains.status === 'loading'}
-                        title={sections.subdomains.status === 'loading' ? 'Waiting for subdomain checks to finish' : undefined}
-                    >
-                        <i className="bi bi-download me-2" />
-                        Zone file
-                    </Button>
+                    <span className="d-inline-flex flex-wrap gap-2">
+                        <HistoryButton />
+                        <Button
+                            size="sm"
+                            variant="outline-light"
+                            onClick={() => download(`${dns.zone}.db`, buildZoneFile(dns.zone ?? '', records))}
+                            disabled={sections.subdomains.status === 'loading'}
+                            title={sections.subdomains.status === 'loading' ? 'Waiting for subdomain checks to finish' : undefined}
+                        >
+                            <i className="bi bi-download me-2" />
+                            Zone file
+                        </Button>
+                    </span>
                 }
             >
                 <abbr title="Domain Name System">DNS</abbr> Records

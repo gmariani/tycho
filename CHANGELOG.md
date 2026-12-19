@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [20261218]
+### Added
+- DNS tab: a "DNS history" button that opens the looked-up domain or subdomain's past A records on SecurityTrails.
+- Don't show the ad on different domains
+
 ## [20261216]
 ### Changed
 - Renamed from Domain Inspector to .tycho, alongside .chimera and .janus. PHP namespace `Whois\` is now `Tycho\`.
